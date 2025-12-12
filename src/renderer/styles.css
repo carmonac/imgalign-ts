@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Control Panel */
+.control-panel {
+  width: 300px;
+  background-color: #252526;
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid #3e3e42;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.control-section {
+  margin-bottom: 20px;
+}
+
+.control-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #cccccc;
+}
+
+.separator {
+  border: none;
+  border-top: 1px solid #3e3e42;
+  margin: 20px 0;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #0e639c;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #1177bb;
+}
+
+.btn-success {
+  background-color: #107c10;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #0e9210;
+}
+
+.btn-secondary {
+  background-color: #5a5a5a;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #6e6e6e;
+}
+
+.btn:disabled {
+  background-color: #3e3e42;
+  color: #808080;
+  cursor: not-allowed;
+}
+
+/* Status Text */
+.status-text {
+  font-size: 12px;
+  color: #808080;
+  margin-bottom: 15px;
+  word-wrap: break-word;
+}
+
+.status-text.loaded {
+  color: #4ec9b0;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #cccccc;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 6px 8px;
+  background-color: #3c3c3c;
+  border: 1px solid #3e3e42;
+  border-radius: 3px;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+input[type="range"].form-control {
+  padding: 0;
+  cursor: pointer;
+}
+
+input[type="number"].form-control {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Info Box */
+.info-box {
+  background-color: #2d2d30;
+  border: 1px solid #3e3e42;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+.info-box h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #cccccc;
+}
+
+.info-box p {
+  font-size: 12px;
+  color: #b4b4b4;
+  margin-bottom: 4px;
+}
+
+/* Visualization Panel */
+.visualization-panel {
+  flex: 1;
+  padding: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  height: 100%;
+}
+
+.image-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.image-container h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #cccccc;
+}
+
+.image-wrapper {
+  flex: 1;
+  background-color: #2b2b2b;
+  border: 1px solid #3e3e42;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+.image-wrapper img.visible {
+  display: block;
+}
+
+.placeholder {
+  color: #666666;
+  font-size: 13px;
+  text-align: center;
+}
+
+.image-wrapper.has-image .placeholder {
+  display: none;
+}
+
+/* Status Bar */
+.status-bar {
+  background-color: #007acc;
+  color: white;
+  padding: 6px 15px;
+  font-size: 12px;
+  border-top: 1px solid #3e3e42;
+}
+
+/* Scrollbar */
+.control-panel::-webkit-scrollbar {
+  width: 10px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+.control-panel::-webkit-scrollbar-thumb:hover {
+  background: #4e4e4e;
+}

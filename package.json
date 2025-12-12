@@ -1,0 +1,53 @@
+{
+  "name": "imgalign-ts",
+  "version": "1.0.0",
+  "main": "dist/main/main.js",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.10.2",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.imgalign.app",
+    "productName": "Image Aligner",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.graphics-design"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "description": "Alineador de Imágenes por Template Matching con GUI usando Electron y OpenCV",
+  "private": true,
+  "scripts": {
+    "build": "tsc && cp src/renderer/index.html dist/renderer/ && cp src/renderer/styles.css dist/renderer/",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "trustedDependencies": [
+    "@u4/opencv-build",
+    "@u4/opencv4nodejs",
+    "electron"
+  ],
+  "dependencies": {
+    "@u4/opencv4nodejs": "^7.1.2"
+  }
+}
